@@ -19,8 +19,8 @@ x_ref = np.concatenate([data.qpos.copy(), np.zeros(model.nv)])
 u_nom = data.qpos[7:19].copy()
 print(f"Reference trunk height: {x_ref[2]:.3f}m")
 
-u_min = np.array([-0.802851, -1.0472,  -2.69653] * 4)
-u_max = np.array([ 0.802851,  4.18879, -0.916298] * 4)
+u_min = np.array([-0.8029, -1.9472, -0.8965] * 4)
+u_max = np.array([ 0.8029,  3.2888,  0.8837] * 4)
 
 q_diag = np.array([
     1.0,   1.0,   500.0,
