@@ -14,8 +14,8 @@ N  = 25
 DT = 0.01
 H_FAIL = 0.15       # trunk height failure threshold
 H_REC  = 50         # recovery horizon (50 steps = 0.5s)
-N_EPISODES = 100    # episodes per disturbance condition
-SIM_TIME = 10.0     # seconds per episode
+N_EPISODES = 150    # episodes per disturbance condition
+SIM_TIME = 5.0     # seconds per episode
 
 model_path = pathlib.Path('/home/ahung2/mujoco_mpc_new/build/mjpc/tasks/quadruped/task_hill.xml')
 model = mujoco.MjModel.from_xml_path(str(model_path))
@@ -139,13 +139,13 @@ print("TinyMPC ready")
 # --- disturbance conditions ---
 # Each condition: (name, frictionloss_scale, force_disturbance_std)
 conditions = [
-    ("nominal",     1.0,  0.0),
-    ("low_dist",    1.0,  5.0),
-    ("med_dist",    1.0, 10.0),
-    ("high_dist",   1.0, 20.0),
-    ("low_fric",    0.3,  5.0),
-    ("med_fric",    0.3, 10.0),
-    ("high_fric",   0.3, 20.0),
+    ("nominal",        1.0,   0.0),
+    ("med_dist",       1.0,  30.0),
+    ("high_dist",      1.0,  60.0),
+    ("extreme_dist",   1.0, 100.0),
+    ("low_fric",       0.1,  30.0),
+    ("med_fric",       0.1,  60.0),
+    ("high_fric_dist", 0.1, 100.0),
 ]
 
 all_data = []  # list of dicts: {features, margins, labels, condition, seed}
